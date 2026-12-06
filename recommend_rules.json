@@ -1,0 +1,261 @@
+{
+ "intents": {
+  "compare": {
+   "purposes": [
+    "Compare"
+   ],
+   "codes": [
+    "COMPARE",
+    "TABLE",
+    "MATRIX"
+   ],
+   "regex": "\\b(compare|versus|vs\\.?|option[s]?|alternative[s]?|choose|trade-?off|pros|cons|vendor[s]?|scenario[s]?)\\b"
+  },
+  "decide": {
+   "purposes": [
+    "Present a decision",
+    "Recommend"
+   ],
+   "codes": [
+    "DECISION",
+    "RECOMMEND",
+    "EXECSUM",
+    "COMPARE"
+   ],
+   "regex": "\\b(approve|approval|decid\\w*|decision|recommend\\w*|sign-?off|go/no-?go|choose)\\b"
+  },
+  "sequence": {
+   "purposes": [
+    "Demonstrate a process",
+    "Show a roadmap"
+   ],
+   "codes": [
+    "FLOW",
+    "ROADMAP",
+    "TIMELINE",
+    "GANTT",
+    "JOURNEY"
+   ],
+   "regex": "\\b(step[s]?|phase[s]?|process|roadmap|plan|timeline|milestone[s]?|journey|sequence|stage[s]?|wave[s]?|first|then|next)\\b"
+  },
+  "quantify": {
+   "purposes": [
+    "Quantify",
+    "Present evidence"
+   ],
+   "codes": [
+    "CHART",
+    "LINE",
+    "WATERFALL",
+    "KPI",
+    "DASHBOARD",
+    "FINANCIAL"
+   ],
+   "regex": "(\\d+[%$k]|\\$\\d|\\b(revenue|cost|saving[s]?|growth|kpi|metric[s]?|trend|increase|decrease|budget|roi|npv)\\b)"
+  },
+  "progress": {
+   "purposes": [
+    "Communicate progress"
+   ],
+   "codes": [
+    "STATUS",
+    "DASHBOARD",
+    "GANTT",
+    "SCORECARD"
+   ],
+   "regex": "\\b(status|progress|on track|at risk|rag|delay\\w*|update|completed?)\\b"
+  },
+  "structure": {
+   "purposes": [
+    "Explain",
+    "Illustrate a relationship"
+   ],
+   "codes": [
+    "FRAMEWORK",
+    "PYRAMID",
+    "ARCH",
+    "CAPMAP",
+    "OPMODEL",
+    "ECOSYSTEM"
+   ],
+   "regex": "\\b(framework|model|pillar[s]?|layer[s]?|architecture|capabilit\\w+|operating model|components?|ecosystem)\\b"
+  },
+  "people": {
+   "purposes": [
+    "Define responsibilities",
+    "Align stakeholders"
+   ],
+   "codes": [
+    "ORG",
+    "RACI",
+    "TEAM",
+    "CHANGE"
+   ],
+   "regex": "\\b(team|role[s]?|owner[s]?|governance|stakeholder[s]?|raci|responsib\\w+|steerco|steering)\\b"
+  },
+  "prioritize": {
+   "purposes": [
+    "Prioritize"
+   ],
+   "codes": [
+    "PRIORITY",
+    "MATRIX",
+    "RISK"
+   ],
+   "regex": "\\b(priorit\\w+|rank\\w*|impact|effort|quick wins?|risk[s]?|issue[s]?)\\b"
+  },
+  "summarize": {
+   "purposes": [
+    "Summarize",
+    "Present findings"
+   ],
+   "codes": [
+    "EXECSUM",
+    "KPI",
+    "TEXT",
+    "COLUMNS"
+   ],
+   "regex": "\\b(summary|findings|insight[s]?|key messages?|takeaways?|so what|conclusion)\\b"
+  },
+  "workshop": {
+   "purposes": [
+    "Facilitate discussion"
+   ],
+   "codes": [
+    "WORKSHOP",
+    "AGENDA"
+   ],
+   "regex": "\\b(workshop|exercise|brainstorm|breakout|vote|retro\\w*|session)\\b"
+  }
+ },
+ "numwords": {
+  "two": 2,
+  "three": 3,
+  "four": 4,
+  "five": 5,
+  "six": 6,
+  "seven": 7,
+  "eight": 8
+ },
+ "count_regex": "\\b(\\d|two|three|four|five|six|seven|eight)(?:[\\s-]+[a-z]+)?[\\s-]+(option|step|phase|pillar|stage|priorit\\w*|workstream|area|lever|scenario|vendor|alternative|choice|initiative|goal|objective|principle|role|team|market|region|risk|segment)s?",
+ "weights": {
+  "purpose": 2.0,
+  "code": 1.5,
+  "overlap_per_word": 0.6,
+  "overlap_cap": 6,
+  "count": 3,
+  "periods": 2,
+  "data_heavy": 1.5,
+  "audience": 1.5,
+  "density": 1,
+  "quality": 0.3,
+  "diversity_per_exhibit": 2
+ },
+ "synonyms": {
+  "compare": [
+   "versus",
+   "vs",
+   "contrast",
+   "options",
+   "alternatives",
+   "trade-off",
+   "side by side",
+   "pros and cons",
+   "before after"
+  ],
+  "roadmap": [
+   "plan",
+   "transformation plan",
+   "phases",
+   "approach",
+   "journey",
+   "sequence",
+   "waves",
+   "horizons"
+  ],
+  "process": [
+   "flow",
+   "steps",
+   "5-step",
+   "workflow",
+   "procedure",
+   "value stream",
+   "swimlane"
+  ],
+  "kpi": [
+   "dashboard",
+   "metrics",
+   "numbers",
+   "facts and figures",
+   "at a glance",
+   "scorecard",
+   "executive kpi dashboard"
+  ],
+  "org": [
+   "governance",
+   "steering committee",
+   "pmo",
+   "organisation",
+   "org chart",
+   "structure",
+   "roles"
+  ],
+  "timeline": [
+   "milestones",
+   "history",
+   "chronology",
+   "schedule"
+  ],
+  "matrix": [
+   "2x2",
+   "quadrant",
+   "grid",
+   "prioritisation",
+   "impact effort"
+  ],
+  "framework": [
+   "model",
+   "house",
+   "pillars",
+   "wheel",
+   "pyramid",
+   "concept"
+  ],
+  "waterfall": [
+   "bridge",
+   "walk",
+   "build-up",
+   "breakdown",
+   "value bridge"
+  ],
+  "table": [
+   "list",
+   "ranking",
+   "top 10",
+   "register",
+   "log"
+  ],
+  "maturity": [
+   "assessment",
+   "levels",
+   "stages",
+   "capability maturity",
+   "readiness"
+  ],
+  "risk": [
+   "raid",
+   "issues",
+   "heatmap",
+   "mitigation"
+  ],
+  "financial": [
+   "business case",
+   "roi",
+   "npv",
+   "cost",
+   "budget",
+   "investment",
+   "savings"
+  ]
+ }
+}

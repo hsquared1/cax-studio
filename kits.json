@@ -1,0 +1,214 @@
+{
+ "Kickoff": [
+  {
+   "slot": "engagement cover title",
+   "base_id": "CAX-NAV-COVER-001"
+  },
+  {
+   "slot": "agenda",
+   "base_id": "CAX-NAV-AGENDA-001"
+  },
+  {
+   "slot": "objectives and scope of the engagement",
+   "base_id": "CAX-EXH-SCOPE-400"
+  },
+  {
+   "slot": "approach in four phases",
+   "base_id": "CAX-EXH-ROADMAP-001"
+  },
+  {
+   "slot": "project team and roles",
+   "base_id": "CAX-EXH-ORG-014"
+  },
+  {
+   "slot": "governance and steering committee",
+   "base_id": "CAX-EXH-ORG-001"
+  },
+  {
+   "slot": "plan with milestones",
+   "base_id": "CAX-EXH-TIMELINE-652"
+  },
+  {
+   "slot": "next steps",
+   "base_id": "CAX-NAV-CLOSE-340"
+  }
+ ],
+ "Steering Committee": [
+  {
+   "slot": "cover title",
+   "base_id": "CAX-NAV-COVER-001"
+  },
+  {
+   "slot": "agenda",
+   "base_id": "CAX-NAV-AGENDA-001"
+  },
+  {
+   "slot": "executive summary key messages",
+   "base_id": "CAX-EXH-EXECSUM-012"
+  },
+  {
+   "slot": "status update progress",
+   "base_id": "CAX-EXH-STATUS-950"
+  },
+  {
+   "slot": "kpi dashboard",
+   "base_id": "CAX-EXH-DASHBOARD-401"
+  },
+  {
+   "slot": "risks and issues with mitigation",
+   "base_id": "CAX-EXH-RISK-011"
+  },
+  {
+   "slot": "decision needed approve options",
+   "base_id": "CAX-EXH-DECISION-014"
+  },
+  {
+   "slot": "next steps",
+   "base_id": "CAX-NAV-CLOSE-340"
+  }
+ ],
+ "Proposal": [
+  {
+   "slot": "cover title",
+   "base_id": "CAX-NAV-COVER-001"
+  },
+  {
+   "slot": "understanding of the challenge",
+   "base_id": "CAX-EXH-SCOPE-013"
+  },
+  {
+   "slot": "our approach in phases",
+   "base_id": "CAX-EXH-FLOW-035"
+  },
+  {
+   "slot": "scope and deliverables",
+   "base_id": "CAX-EXH-TABLE-011"
+  },
+  {
+   "slot": "team and roles",
+   "base_id": "CAX-EXH-TEAM-012"
+  },
+  {
+   "slot": "plan and timeline",
+   "base_id": "CAX-EXH-TIMELINE-015"
+  },
+  {
+   "slot": "commercial pricing by phase",
+   "base_id": "CAX-EXH-FINANCIAL-010"
+  },
+  {
+   "slot": "credentials case study",
+   "base_id": "CAX-EXH-CASESTUDY-651"
+  },
+  {
+   "slot": "next steps closing",
+   "base_id": "CAX-NAV-CLOSE-340"
+  }
+ ],
+ "Assessment Readout": [
+  {
+   "slot": "cover title",
+   "base_id": "CAX-NAV-COVER-001"
+  },
+  {
+   "slot": "executive summary findings",
+   "base_id": "CAX-EXH-EXECSUM-010"
+  },
+  {
+   "slot": "current state maturity assessment",
+   "base_id": "CAX-EXH-MATURITY-011"
+  },
+  {
+   "slot": "key findings",
+   "base_id": "CAX-EXH-KPI-010"
+  },
+  {
+   "slot": "gap current versus target",
+   "base_id": "CAX-EXH-COMPARE-952"
+  },
+  {
+   "slot": "prioritization impact effort",
+   "base_id": "CAX-EXH-PRIORITY-010"
+  },
+  {
+   "slot": "roadmap of initiatives",
+   "base_id": "CAX-EXH-ROADMAP-019"
+  },
+  {
+   "slot": "next steps",
+   "base_id": "CAX-NAV-CLOSE-340"
+  }
+ ],
+ "Business Case": [
+  {
+   "slot": "cover title",
+   "base_id": "CAX-NAV-COVER-001"
+  },
+  {
+   "slot": "executive summary recommendation",
+   "base_id": "CAX-EXH-EXECSUM-551"
+  },
+  {
+   "slot": "cost of inaction trend",
+   "base_id": "CAX-EXH-CHART-014"
+  },
+  {
+   "slot": "three options compared",
+   "base_id": "CAX-EXH-COMPARE-010"
+  },
+  {
+   "slot": "savings bridge",
+   "base_id": "CAX-EXH-WATERFALL-001"
+  },
+  {
+   "slot": "investment and roi",
+   "base_id": "CAX-EXH-FINANCIAL-010"
+  },
+  {
+   "slot": "implementation roadmap",
+   "base_id": "CAX-EXH-ROADMAP-600"
+  },
+  {
+   "slot": "risks and mitigation",
+   "base_id": "CAX-EXH-RISK-012"
+  },
+  {
+   "slot": "decision required",
+   "base_id": "CAX-EXH-DECISION-011"
+  }
+ ],
+ "Workshop": [
+  {
+   "slot": "workshop cover title",
+   "base_id": "CAX-NAV-COVER-011"
+  },
+  {
+   "slot": "agenda",
+   "base_id": "CAX-NAV-AGENDA-001"
+  },
+  {
+   "slot": "objectives of the session",
+   "base_id": "CAX-EXH-SCOPE-340"
+  },
+  {
+   "slot": "brainstorm exercise canvas",
+   "base_id": "CAX-EXH-WORKSHOP-010"
+  },
+  {
+   "slot": "vote and prioritize",
+   "base_id": "CAX-EXH-WORKSHOP-016"
+  },
+  {
+   "slot": "retrospective",
+   "base_id": "CAX-EXH-WORKSHOP-023"
+  },
+  {
+   "slot": "summary of outcomes",
+   "base_id": "CAX-EXH-EXECSUM-014"
+  },
+  {
+   "slot": "next steps",
+   "base_id": "CAX-NAV-CLOSE-340"
+  }
+ ]
+}
