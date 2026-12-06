@@ -229,6 +229,8 @@ h2{font-size:16px;margin:0;letter-spacing:.01em}
 .b-th{border:1px solid var(--line-strong)!important;width:auto!important;padding:0 6px;font-size:11px;font-weight:700;color:var(--fg)!important}
 .b-th.ovr{background:var(--chip-on)!important;border-color:var(--chip-on)!important;color:var(--chip-on-fg)!important}
 .b-hint{font-size:12px;color:var(--muted);margin:0}
+.b-hint a,#bdMsg a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+#bSignin{color:var(--fg)}
 .b-num{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .b-empty{border:1px dashed var(--line-strong);border-radius:var(--r);padding:16px;font-size:13px;color:var(--muted);text-align:center}
 .b-out{display:flex;flex-direction:column;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line);background:var(--surface)}
@@ -591,7 +593,7 @@ select:hover{border-color:var(--accent)}
     </div>
     <div class="b-out">
       <button type="button" class="btn primary" id="outP"><svg class="ico" data-i="dl" aria-hidden="true"></svg>Build Filled .pptx</button>
-      <p class="b-hint" id="bSignin" hidden role="note">Downloads aren't available to you here: Claude only lets the owner of this studio save files, on any device or browser. You can still browse, build your basket and preview. Use Copy IDs or Copy Request and send the list to the person who shared this link, and they can build the deck for you.</p>
+      <p class="b-hint" id="bSignin" hidden role="note">Downloads aren't available to you here: Claude only lets the owner of this studio save files. <strong>Download from the public CAX Studio instead</strong>, where anyone can build and save decks: <a href="https://hsquared1.github.io/cax-studio/" data-publink target="_blank" rel="noopener">Open the Public CAX Studio</a>. Your basket goes with you. If it doesn't open, the link is copied: paste it into a new browser tab.</p>
       <div class="row">
         <button type="button" class="btn" id="outA"><svg class="ico" data-i="copy" aria-hidden="true"></svg>Copy Request</button>
         <button type="button" class="btn" id="outB"><svg class="ico" data-i="dl" aria-hidden="true"></svg>basket.json</button>
@@ -1635,6 +1637,26 @@ function loadKit(name) {
 }
 const themeName = th => th === "D" ? "CAX Dark" : "CAX Light";
 const itemTheme = it => it.th === "L" || it.th === "D" ? it.th : S.basket.theme;
+const PUBLIC_URL = "https://hsquared1.github.io/cax-studio/";
+function publicURL() {
+  const ids = S.basket.items.filter(i => BY.has(i.id)).map(i => `${i.id}-${itemTheme(i)}`);
+  return PUBLIC_URL + (ids.length ? `#basket=${ids.join(",")}${S.basket.title ? "&title=" + encodeURIComponent(S.basket.title) : ""}` : "");
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-publink]"); if (!a) return;
+  e.preventDefault(); const u = publicURL(); let w = null;
+  try { w = window.open(u, "_blank"); } catch (err) {}
+  if (w) { try { w.opener = null; } catch (err) {} } else copyText(u, "Public CAX Studio link");
+});
+function importHashBasket() {
+  const h = location.hash || ""; if (!h.startsWith("#basket=")) return;
+  const q = new URLSearchParams(h.slice(1)); const prev = JSON.parse(JSON.stringify(S.basket));
+  const items = (q.get("basket") || "").split(",").map(x => { const m = x.trim().match(/^(.+?)(?:-([LD]))?$/); return m && BY.has(m[1]) ? (m[2] ? { id: m[1], th: m[2] } : { id: m[1] }) : null; }).filter(Boolean);
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  if (!items.length) return;
+  S.basket.items = items; if (q.get("title")) S.basket.title = q.get("title"); saveBasket();
+  setTimeout(() => toast(`Basket loaded from your link: ${items.length} slide${items.length > 1 ? "s" : ""}`, "Undo", () => { S.basket = prev; saveBasket(); renderBasket(); syncButtons(); refresh(); }), 400);
+}
 const isMixed = () => new Set(S.basket.items.map(itemTheme)).size > 1;
 const themedIds = () => S.basket.items.map(i => `${i.id}-${itemTheme(i)}`);
 function requestText() {
@@ -1681,7 +1703,7 @@ async function saveJSON() {
     try { await downloads.save({ filename: "basket.json", data }); toast("basket.json saved"); return; }
     catch (e) { if (e && e.code === "declined") { toast("Download cancelled"); return; } }
   }
-  showText("basket.json", "This view can't save files. Copy the JSON below and save it as basket.json, or attach it to a PPT Studio thread.", data);
+  showText("basket.json", "This view can't save files. Copy the JSON below and save it as basket.json, or build and download the deck from the public CAX Studio at hsquared1.github.io/cax-studio.", data);
 }
 let tTimer = null;
 function toast(msg, act, fn) {
@@ -1855,6 +1877,7 @@ async function boot() {
   $("#examples").insertAdjacentHTML("beforeend", EXAMPLES.map((e, i) => `<button type="button" data-ex="${i}">${esc(e[0])}${e[1] ? " | " + esc(e[1]) : ""}</button>`).join(""));
   $("#kits").innerHTML = Object.entries(KITS).map(([n, a]) => `<button type="button" class="kit" data-kit="${esc(n)}" title="${esc(a.map(x => lbl(x.slot)).join(" | "))}"><strong>${esc(n)}</strong><span class="status">${a.length} slides</span></button>`).join("");
   setThumbTheme(S.thumb === "D" ? "D" : "L");
+  importHashBasket();
   refresh(); renderBasket();
   try { if (window.claude && claude.use) getDownloads(); } catch (e) {}
   const noClaude = () => { $("#revClaude").hidden = true; $("#revNote").hidden = false; $("#revNote").textContent = "Claude storyline isn't available on this site, so Quick match is shown. Ask the person who shared this link for a Claude storyline."; };
@@ -2234,7 +2257,7 @@ async function saveFile(filename, data, label) {
     try { await downloads.save({ filename, data }); toast(`${label} saved`); return; }
     catch (e) { if (e && e.code === "declined") { toast("Download cancelled"); return; } }
   }
-  showText(label, `This view can't save files. Copy the text below and save it as ${filename}.`, data);
+  showText(label, `This view can't save files. Copy the text below and save it as ${filename}, or use the public CAX Studio at hsquared1.github.io/cax-studio.`, data);
 }
 
 /* ---------- in-page builder: filled, native CAX .pptx ---------- */
@@ -2340,11 +2363,11 @@ async function buildDeck(src) {
     const filename = fileSafe(src.title) + ".pptx";
     const summary = `${res.slides} slides${res.hidden ? `, including ${res.hidden} hidden originals` : ""} | ${mb} MB | built in ${secs} s${res.missing.length ? ` | skipped unknown IDs: ${res.missing.join(", ")}` : ""}`;
     const save = async () => {
-      if (!(await getDownloads())) { msg(`Your deck is built (${summary}), but Claude didn't let this page save files. Claude only lets the owner of this studio save files, so shared viewers can't download on any device or browser. Use Copy IDs or Copy Request in the basket and send the list to the person who shared this link, and they can build the deck for you. Your basket is kept. (Code: no-downloads)`); $("#bdAct").innerHTML = ""; return; }
+      if (!(await getDownloads())) { { const m = $("#bdMsg"); if (m) m.innerHTML = `Your deck is built (${esc(summary)}), but Claude only lets the owner of this studio save files, so shared viewers can't download here. <strong>Download it from the public CAX Studio</strong>, where anyone can build and save decks: <a href="https://hsquared1.github.io/cax-studio/" data-publink target="_blank" rel="noopener">Open the Public CAX Studio</a>. Your basket goes with you; if it doesn't open, the link is copied, so paste it into a new browser tab. (Code: no-downloads)`; } $("#bdAct").innerHTML = ""; return; }
       try { await downloads.save({ filename, data: new Blob([res.bytes]) }); step(3, "done"); msg(`Saved ${filename}: ${summary}.`); $("#bdAct").innerHTML = `<button type="button" class="btn" id="bdAgain">${icon("dl")}Save Again</button>`; $("#bdAgain").onclick = save; }
       catch (e) {
         const c = e && e.code;
-        msg((c === "declined" ? "Download cancelled. Click Save to try again." : c === "too_large" ? "The deck is too large for this view's download limit." : c === "host_unavailable" ? "This app can't save files. Open the link in Chrome, Safari or Edge on a computer to download the deck." : "The file couldn't be saved here. Click Save to try again.") + ` (Code: ${esc(String(c || (e && e.name) || "unknown"))})`);
+        msg((c === "declined" ? "Download cancelled. Click Save to try again." : c === "too_large" ? "The deck is too large for this view's download limit." : c === "host_unavailable" ? "This app can't save files. Use the public CAX Studio at hsquared1.github.io/cax-studio to download the deck." : "The file couldn't be saved here. Click Save to try again.") + ` (Code: ${esc(String(c || (e && e.name) || "unknown"))})`);
         $("#bdAct").innerHTML = `<button type="button" class="btn primary" id="bdAgain">${icon("dl")}Save ${esc(filename)}</button>`; $("#bdAgain").onclick = save;
       }
     };
