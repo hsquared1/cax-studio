@@ -1651,7 +1651,8 @@ function importHashBasket() {
   try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   if (!items.length) return;
   S.basket.items = items; if (q.get("title")) S.basket.title = q.get("title"); saveBasket();
-  setTimeout(() => toast(`Basket loaded from your link: ${items.length} slide${items.length > 1 ? "s" : ""}`, "Undo", () => { S.basket = prev; saveBasket(); renderBasket(); syncButtons(); refresh(); }), 400);
+  { const ti = $("#bDeckTitle"); if (ti) ti.value = S.basket.title || ""; }
+  setTimeout(() => toast(`Basket loaded from your link: ${items.length} slide${items.length > 1 ? "s" : ""}`, "Undo", () => { S.basket = prev; $("#bDeckTitle").value = prev.title || ""; saveBasket(); renderBasket(); syncButtons(); refresh(); }), 400);
 }
 const isMixed = () => new Set(S.basket.items.map(itemTheme)).size > 1;
 const themedIds = () => S.basket.items.map(i => `${i.id}-${itemTheme(i)}`);
