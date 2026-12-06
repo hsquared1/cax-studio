@@ -593,7 +593,7 @@ select:hover{border-color:var(--accent)}
     </div>
     <div class="b-out">
       <button type="button" class="btn primary" id="outP"><svg class="ico" data-i="dl" aria-hidden="true"></svg>Build Filled .pptx</button>
-      <p class="b-hint" id="bSignin" hidden role="note">Downloads aren't available to you here: Claude only lets the owner of this studio save files. <strong>Download from the public CAX Studio instead</strong>, where anyone can build and save decks: <a href="https://hsquared1.github.io/cax-studio/" data-publink target="_blank" rel="noopener">Open the Public CAX Studio</a>. Your basket goes with you. If it doesn't open, the link is copied: paste it into a new browser tab.</p>
+      <p class="b-hint" id="bSignin" hidden role="note">Downloads aren't available to you here: Claude only lets the owner of this studio save files. <strong>Download from the public CAX Studio instead</strong>, where anyone can build and save decks: <a href="https://hsquared1.github.io/cax-studio/" data-publink target="_blank" rel="noopener">Open the Public CAX Studio</a>. Your basket goes with you.</p>
       <div class="row">
         <button type="button" class="btn" id="outA"><svg class="ico" data-i="copy" aria-hidden="true"></svg>Copy Request</button>
         <button type="button" class="btn" id="outB"><svg class="ico" data-i="dl" aria-hidden="true"></svg>basket.json</button>
@@ -1642,12 +1642,8 @@ function publicURL() {
   const ids = S.basket.items.filter(i => BY.has(i.id)).map(i => `${i.id}-${itemTheme(i)}`);
   return PUBLIC_URL + (ids.length ? `#basket=${ids.join(",")}${S.basket.title ? "&title=" + encodeURIComponent(S.basket.title) : ""}` : "");
 }
-document.addEventListener("click", e => {
-  const a = e.target.closest && e.target.closest("[data-publink]"); if (!a) return;
-  e.preventDefault(); const u = publicURL(); let w = null;
-  try { w = window.open(u, "_blank"); } catch (err) {}
-  if (w) { try { w.opener = null; } catch (err) {} } else copyText(u, "Public CAX Studio link");
-});
+const setPubHref = e => { const a = e.target && e.target.closest && e.target.closest("[data-publink]"); if (a) a.href = publicURL(); };
+["pointerdown", "focusin", "keydown", "click"].forEach(t => window.addEventListener(t, setPubHref, true));
 function importHashBasket() {
   const h = location.hash || ""; if (!h.startsWith("#basket=")) return;
   const q = new URLSearchParams(h.slice(1)); const prev = JSON.parse(JSON.stringify(S.basket));
@@ -2363,7 +2359,7 @@ async function buildDeck(src) {
     const filename = fileSafe(src.title) + ".pptx";
     const summary = `${res.slides} slides${res.hidden ? `, including ${res.hidden} hidden originals` : ""} | ${mb} MB | built in ${secs} s${res.missing.length ? ` | skipped unknown IDs: ${res.missing.join(", ")}` : ""}`;
     const save = async () => {
-      if (!(await getDownloads())) { { const m = $("#bdMsg"); if (m) m.innerHTML = `Your deck is built (${esc(summary)}), but Claude only lets the owner of this studio save files, so shared viewers can't download here. <strong>Download it from the public CAX Studio</strong>, where anyone can build and save decks: <a href="https://hsquared1.github.io/cax-studio/" data-publink target="_blank" rel="noopener">Open the Public CAX Studio</a>. Your basket goes with you; if it doesn't open, the link is copied, so paste it into a new browser tab. (Code: no-downloads)`; } $("#bdAct").innerHTML = ""; return; }
+      if (!(await getDownloads())) { { const m = $("#bdMsg"); if (m) m.innerHTML = `Your deck is built (${esc(summary)}), but Claude only lets the owner of this studio save files, so shared viewers can't download here. <strong>Download it from the public CAX Studio</strong>, where anyone can build and save decks: <a href="https://hsquared1.github.io/cax-studio/" data-publink target="_blank" rel="noopener">Open the Public CAX Studio</a>. Your basket goes with you. (Code: no-downloads)`; } $("#bdAct").innerHTML = ""; return; }
       try { await downloads.save({ filename, data: new Blob([res.bytes]) }); step(3, "done"); msg(`Saved ${filename}: ${summary}.`); $("#bdAct").innerHTML = `<button type="button" class="btn" id="bdAgain">${icon("dl")}Save Again</button>`; $("#bdAgain").onclick = save; }
       catch (e) {
         const c = e && e.code;
